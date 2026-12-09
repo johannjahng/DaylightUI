@@ -310,6 +310,25 @@ local CHINESE = {
     [1943] = { name = "割裂", desc = "终结技，使目标在一段时间内受到持续的伤害。根据连击点数决定持续时间，该伤害会受到攻击强度的加成影响：\n 1点：40伤害，持续8秒\n 2点：60伤害，持续10秒" },
 }
 
+-- Forever's own Traditional Chinese descriptions (its Spell table), filled in
+-- with the numbers above. Siphon Life's says 法力 (mana) for the health it takes.
+local TRADITIONAL = {
+    [COR] = { name = "腐蝕術", desc = "腐蝕目標，在12秒內造成累計40點暗影傷害。" },
+    [REND] = { name = "撕裂", desc = "使目標的傷口不斷流血，在15秒內造成累計25點傷害。" },
+    [RIP] = { name = "撕扯", desc = "終結技，使目標在一段時間內受到持續的傷害。根據連擊點數和你的攻擊強度決定傷害量：\n   1點：12秒內42點傷害。\n   3點：12秒內90點傷害。" },
+    [CLAW] = { name = "爪擊", desc = "用爪攻擊敵人，造成100%普通傷害再加上27點傷害。獎勵1個連擊點數。" },
+    [139] = { name = "恢復", desc = "治療目標，在15秒內恢復總計45點生命力。" },
+    [2823] = { name = "致命毒藥", desc = "給一件武器浸毒，效果持續30分鐘。\n每次攻擊都有30%的機率令敵人中毒，在12秒內對其造成36點自然傷害，對單一目標最多可堆疊5次。可使用60次。" },
+    [8921] = { name = "月火術", desc = "灼燒敵人，對其造成9點傷害，並在9秒內造成額外的12點秘法傷害。" },
+    [348] = { name = "獻祭", desc = "灼燒敵人，對其造成11點火焰傷害，並在15秒內額外造成20點火焰傷害。" },
+    [18265] = { name = "生命虹吸", desc = "每3秒吸取目標15點法力，並將其轉移給施法者，持續30秒。" },
+    [14914] = { name = "神聖之火", desc = "烈焰吞噬敵人，對其造成84點神聖傷害，並在10秒內造成30點額外神聖傷害。" },
+    [1943] = { name = "割裂", desc = "終結技，使目標在一段時間內受到持續的傷害，以攻擊強度來提升。根據連擊點數決定持續時間：\n   1點：8秒內造成40點傷害\n   2點：10秒內造成60點傷害" },
+    [8050] = { name = "烈焰震擊", desc = "立刻用火焰燃燒目標，對其造成25點火焰傷害，並在隨後的12秒內造成總計28點火焰傷害。" },
+    [11366] = { name = "炎爆術", desc = "發射一枚巨大的火球，對目標造成148點火焰傷害，並在12秒內造成總計56點額外傷害。" },
+    [1833] = { name = "偷襲", desc = "使目標昏迷4秒，必須在潛行狀態下使用。獎勵2點連擊點數。" },
+}
+
 local KOREAN = {
     [COR] = { name = "부패", desc = "대상을 부패시켜 12초에 걸쳐 총 40의 암흑 피해를 입힙니다." },
     [REND] = { name = "분쇄", desc = "적에게 깊은 상처를 입혀 출혈을 일으킵니다. 15초에 걸쳐 총 25의 피해를 입힙니다." },
@@ -356,6 +375,34 @@ T.test("dots: a Chinese client reads its own tooltips", function()
     Dots.UseLocale("enUS")
 end)
 
+T.test("dots: a Traditional Chinese client reads its own tooltips", function()
+    readsItsOwn("zhTW", TRADITIONAL)
+    local _, Dots = world()
+    stub.spells = TRADITIONAL
+    Dots.UseLocale("zhTW")
+    T.eq(select(2, Dots.Parse(TRADITIONAL[14914].desc)), 2, "Holy, inside the words")
+    T.eq((Dots.Parse(TRADITIONAL[1943].desc, 2)), 60, "Rupture's own wording")
+    local total, school, dur = Dots.Parse(TRADITIONAL[8050].desc)
+    T.eq(total, 28, "Flame Shock's burn"); T.eq(school, 4); T.eq(dur, 12)
+    T.eq((Dots.Parse("令目標化身為活體爆彈，12秒內受到400點火焰傷害。")), 400, "Living Bomb names no 在")
+    T.eq((Dots.Parse("終結技，斬擊8碼內的所有敵人，使受害者流血。\n\n   1點：在4秒內造成30點傷害。\n   2點：在6秒內造成45點傷害。", 2)), 45,
+        "Crimson Tempest puts 在 before the seconds")
+    T.eq(select(2, Dots.Parse("向目標射出一支霜火箭，造成40點霜火傷害並使其移動速度降低40%，同時在9秒內額外造成30點霜火傷害。")), 20, "Frostfire")
+    T.isnil(Dots.Parse("在8秒內治療66點傷害。只能在暗矛島嶼使用。"), "a bandage is no DoT")
+    -- Pyroblast's burn names no school; it is Fire by its name.
+    cast(11366)
+    T.eq(Dots.Left("target"), 56)
+    tick(3.8); hit(14, 4)
+    T.eq(Dots.Left("target"), 42, "a Fire tick takes its share off")
+    -- Cheap Shot says 點 where other builders say 個.
+    Dots.Forget()
+    cast(1833)
+    cast(1943)
+    T.eq(Dots.Left("target"), 60, "the opener gave two points")
+    Dots.UseLocale("enUS")
+    stub.spells = SPELLS
+end)
+
 T.test("dots: a Korean client reads its own tooltips", function()
     readsItsOwn("koKR", KOREAN)
     local _, Dots = world()
@@ -396,6 +443,7 @@ T.test("dots: a description's grouped thousands read whole", function()
         { "esES", "Causa 1.214 p. de daño de las Sombras durante 24 s." },
         { "ptBR", "Causa 1.214 de dano de Sombra ao longo de 24 s." },
         { "zhCN", "在24秒内造成累计1,214点暗影伤害。" },
+        { "zhTW", "黑暗的咒語，在24秒內造成總計1,214點暗影傷害。" },
         { "koKR", "24초에 걸쳐 총 1,214의 암흑 피해를 입힙니다." },
     }
     for _, c in ipairs(cases) do

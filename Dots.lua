@@ -171,6 +171,20 @@ Dots.LOCALES = {
         lasts = "持续(%d+%.?%d*)秒",
         awards = "奖励(%d+)个连击点数",
     },
+    -- Traditional Chinese: "在12秒內造成累計40點暗影傷害". The duration is
+    -- found without its 在: Flame Shock says "在隨後的12秒內", Living Bomb
+    -- "12秒內受到". Finishers: "1點：12秒內42點傷害", "1點：在4秒內造成40點傷害".
+    zhTW = {
+        finisher = "終結技",
+        perPoint = { "(%d+)點：[^%d]-(%d+%.?%d*)秒內[^%d]-(%d+)點傷害", order = "psa" },
+        weapon = "武器浸毒",
+        heal = "治療[^%d]-%d+點傷害", -- bandages: "在8秒內治療66點傷害"
+        over = { "(%d+%.?%d*)秒內[^%d]-(%d+)點([^%d]-)傷害", order = "saw" },
+        -- Siphon Life's tooltip says 法力 (mana) for the health it takes.
+        drain = { "每(%d+%.?%d*)秒吸取目標(%d+)點", order = "ea" },
+        lasts = "持續(%d+%.?%d*)秒",
+        awards = "獎勵(%d+)[^%d]-連擊點", -- "獎勵1個連擊點數", Cheap Shot's "獎勵2點"
+    },
     -- "12초에 걸쳐 총 40의 암흑 피해를 입힙니다."
     koKR = {
         finisher = "마무리 일격",
@@ -216,8 +230,8 @@ local INTERVALS = {
 local AGONY = { 0.5, 0.5, 0.5, 0.5, 1, 1, 1, 1, 1.5, 1.5, 1.5, 1.5 }
 local SHAPES = { ["Curse of Agony"] = AGONY, ["Bane of Agony"] = AGONY }
 -- Spells whose description names no school in some language (Siphon Life
--- in English, Corruption, Curse of Agony and Fireball's burn in Chinese).
-local SCHOOL_BY_NAME = { ["Siphon Life"] = 32, ["Corruption"] = 32, ["Curse of Agony"] = 32, ["Fireball"] = 4 }
+-- in English, Corruption, Curse of Agony, Fireball's and Pyroblast's burn in Chinese).
+local SCHOOL_BY_NAME = { ["Siphon Life"] = 32, ["Corruption"] = 32, ["Curse of Agony"] = 32, ["Fireball"] = 4, ["Pyroblast"] = 4 }
 -- Read like DoTs but aren't one on the mob: areas, channels, traps and
 -- delayed damage (Wyvern Sting starts after the sleep).
 local SKIP = {
@@ -274,6 +288,7 @@ end
 Dots.SCHOOL_PARTS = {
     Heilig = 2, Feuer = 4, Natur = 8, Frost = 16, Schatten = 32, Arkan = 64,
     ["神圣"] = 2, ["火焰"] = 4, ["自然"] = 8, ["冰霜"] = 16, ["暗影"] = 32, ["奥术"] = 64,
+    ["神聖"] = 2, ["秘法"] = 64, ["霜火"] = 4 + 16, -- the other four are the same in Traditional Chinese
     ["신성"] = 2, ["화염"] = 4, ["자연"] = 8, ["냉기"] = 16, ["암흑"] = 32, ["비전"] = 64,
 }
 local GAME_SCHOOLS = {

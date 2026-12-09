@@ -353,7 +353,18 @@ T.test("dots: a Chinese client reads its own tooltips", function()
     Dots.UseLocale("zhCN")
     T.eq(select(2, Dots.Parse(CHINESE[14914].desc)), 2, "Holy, inside the words")
     T.eq((Dots.Parse(CHINESE[1943].desc, 2)), 60, "Rupture lists its points the other way")
+    -- Forever's own Claw says 连击点 without 数, Cheap Shot 点 for 个.
+    stub.spells = {
+        [CLAW] = { name = "爪击", desc = "爪击敌人，造成100%普通伤害，外加27点伤害。奖励1个连击点。" },
+        [1833] = { name = "偷袭", desc = "使目标昏迷4秒，必须在潜行状态下使用。奖励2点连击点数。" },
+        [RIP] = CHINESE[RIP],
+    }
+    cast(1833)
+    cast(CLAW)
+    cast(RIP)
+    T.eq(Dots.Left("target"), 90, "Cheap Shot's two points and Claw's one")
     Dots.UseLocale("enUS")
+    stub.spells = SPELLS
 end)
 
 T.test("dots: a Korean client reads its own tooltips", function()

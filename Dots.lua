@@ -166,7 +166,8 @@ Dots.LOCALES = {
         },
         weapon = "武器浸毒",
         heal = "^治疗",
-        over = { "在(%d+%.?%d*)秒内[^%d]-(%d+)点([^%d]-)伤害", order = "saw" },
+        -- No 在 before the seconds: Flame Shock says "并在随后的12秒内".
+        over = { "(%d+%.?%d*)秒内[^%d]-(%d+)点([^%d]-)伤害", order = "saw" },
         drain = { "每(%d+%.?%d*)秒将目标的(%d+)点生命值", order = "ea" },
         lasts = "持续(%d+%.?%d*)秒",
         awards = "奖励(%d+)个连击点数",

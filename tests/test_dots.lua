@@ -811,6 +811,19 @@ T.test("dots: Rip counts the combo points the builders gave", function()
     T.eq(Dots.Left("target"), 90)
 end)
 
+-- Hemorrhage and Mutilate write "Awards 1 Combo Point." with capitals.
+T.test("dots: Rupture counts the points Hemorrhage gave", function()
+    local _, Dots = world()
+    stub.units.player.class = "ROGUE"
+    stub.spells[16511] = { name = "Hemorrhage", desc = "An instant strike that deals 110% weapon damage and causes the target to take 30% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Point." }
+    stub.spells[1943] = { name = "Rupture", desc = "Finishing move that causes damage over time, increased by your Attack Power.  Lasts longer per combo point:\n   1 point  : 40 damage over 8 secs\n   2 points: 60 damage over 10 secs" }
+    cast(16511); hit(30, PHYSICAL)
+    cast(16511); hit(30, PHYSICAL)
+    cast(1943)
+    T.eq(Dots.Left("target"), 60, "two points counted")
+    stub.spells[16511], stub.spells[1943] = nil, nil
+end)
+
 -- Slice and Dice lasts by its points, secret in a fight: the Cooldown Manager asks
 -- from the same cast event, before or after this file has heard it.
 T.test("dots: a finisher's combo points can be asked from its own cast", function()

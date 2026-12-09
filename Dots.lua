@@ -66,7 +66,7 @@ Dots.PATTERNS = {
     every = "(%d+)%s*([%a ]-)%s*damage every (%d+%.?%d*) sec",
     drain = "(%d+) health.-every (%d+%.?%d*) sec",
     lasts = "[Ll]asts (%d+%.?%d*) sec",
-    awards = "Awards (%d+) combo point",
+    awards = "Awards (%d+) [Cc]ombo [Pp]oint", -- Hemorrhage, Mutilate: "Combo Point"
     -- A hit before the DoT (Immolate's): "11 to 13 Fire damage", "11 Fire damage".
     range = "(%d+) to (%d+)",
     hit = "(%d+)[^%d]-damage",

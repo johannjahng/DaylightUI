@@ -15,6 +15,8 @@ DUI.PatchNotes = {
     { version = "Unreleased", new = {
         { "Group finder", "Daylight UI's own group finder, on for everyone: queues, groups with filters beside the list, your own group, PvP, Mythic+, whispers and Who in one window. Shows Raider.IO scores if you have that addon. A button by the X brings back the game's", "retail" },
         { "Quest tracker", "Hand in a campaign quest and the next one in your tracker becomes your priority quest, so the marker leads you there. If you're already following something else, that stays", "retail" },
+        { "Skins", "A small version of the talking head, for less than half the room. Pick it with Talking head size under Quality of Life", "retail" },
+        { "Unit frames", "Hide buffs or debuffs that have no timer, like paladin auras, on any frame. Turn on Only buffs with a timer or Only debuffs with a timer on that frame's page", "both" },
     }, changed = {
         { "Tooltips", "A player's class and spec are in their class color on Simple and Very simple tooltips too", "both" },
         { "Bags", "Weapons and armor show their item level in your bags and bank. Turn it off with Show item level under Bags", "retail" },
@@ -35,6 +37,7 @@ DUI.PatchNotes = {
         { "Cooldown Manager", "In a fight, a spell with charges, like Holy Shock, no longer glows as usable once its charges are spent. Its fade, gray and ready sound follow its cooldown again too", "both" },
         { "Character", "Older gear shows the item level its tooltip says, on your character and when you inspect someone", "retail" },
         { "Unit frames", "Class resources with their own fade stay faded out of combat, instead of popping up whenever the player frame changes", "retail" },
+        { "NPC window", "A vendor that takes many currencies no longer lists them all across its name. The top of the window shows only the ones you have. If they don't all fit, hover the +3 at the end to see the rest", "both" },
         { "Performance", "Daylight UI does about half as much work in the background, in and out of fights", "both" },
     } },
     { version = "3.2", date = "2026-12-25", summary = "Retail gets an icon for every spec, its own social window, a detailed Mythic+ timer, a battle res tracker and more class reminders. Forever can show everyone's talent spec on portraits and tooltips. Both games get an Undo button in the options, profile backups, interrupt colors and a round of fixes.", new = {

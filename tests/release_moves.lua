@@ -12,9 +12,5 @@ return {
     values = {},
     frames = {},
     plates = {},
-    retail = { values = { ["GroupFinder.enabled"] = "the group finder is on for every retail player; a saved off stays off",
-        ["general.damage.spread"] = "retail's own damage numbers burst out sideways, and Daylight UI flattened them",
-        ["Bags.showLevel"] = "item levels in the bags are on for every retail player; one turned off stays off",
-        ["Bags.bank.showLevel"] = "item levels in the bags are on for every retail player; one turned off stays off",
-        ["Bags.viewer.showLevel"] = "item levels in the bags are on for every retail player; one turned off stays off", }, frames = {}, plates = {} },
+    retail = { values = {}, frames = {}, plates = {} },
 }

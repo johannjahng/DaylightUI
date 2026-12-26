@@ -696,7 +696,7 @@ function Npc.Show(mode, data, sample)
     if f.money then
         f.money:SetShown(shop or mode == "trainer")
         f.wallet:SetShown(shop)
-        for _, b in ipairs(f.walletHits or {}) do b:SetShown(shop and b.link ~= nil) end
+        for _, b in ipairs(f.walletHits or {}) do b:SetShown(shop and (b.link or b.rest) ~= nil) end
         ns.Shop.FitHeader()
     end
     Npc.lastMode = mode

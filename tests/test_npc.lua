@@ -3053,3 +3053,51 @@ T.test("npc shop header: a secret name still leaves room and never errors", func
     DaylightUI.UnitName = was
     T.truthy(N.frame.wallet:GetText():find("^1855"), "what you hold is there")
 end)
+
+-- The held costs that don't fit stand behind a "+7" next to the money.
+for _, game in ipairs({ "forever", "retail" }) do
+    T.test("npc shop header (" .. game .. "): what doesn't fit is a +N that lists the rest", function()
+        stub.Load({ before = NW.world({}), game = game == "retail" and "retail" or nil })
+        NW.state.money = 5189120404
+        local N = stub.npc.Window
+        local held = {}
+        for i = 1, 10 do held[i] = 1000 + i end
+        local done = currencyShelf(held)
+        done()
+        local text = N.frame.wallet:GetText()
+        local more = tonumber(text:match("  %+(%d+)$"))
+        T.truthy(more, "it ends in +N: " .. text)
+        local _, shown = text:gsub("|T", "")
+        T.eq(shown + more, 10, "every held cost is counted")
+        local titleRight, walletLeft = headerSpans(N)
+        T.truthy(titleRight >= walletLeft, "the name still ends before it")
+        local spot = N.frame.walletHits[shown + 1]
+        T.truthy(spot and spot:IsShown(), "a hover spot over it")
+        gameTip()
+        local lines = {}
+        local was = GameTooltip.AddDoubleLine
+        GameTooltip.AddDoubleLine = function(_, l, r) lines[#lines + 1] = tostring(l) .. "=" .. tostring(r) end
+        spot:GetScript("OnEnter")(spot)
+        GameTooltip.AddDoubleLine = was
+        T.eq(#lines, more, "one line for each left out")
+        T.truthy(lines[1]:find("Cost " .. (shown + 1), 1, true) and lines[1]:find(tostring(1000 + shown + 1), 1, true), lines[1])
+        T.truthy(lines[more]:find("Cost 10", 1, true), lines[more])
+    end)
+
+    T.test("npc shop header (" .. game .. "): no +N when everything fits, and it goes again", function()
+        stub.Load({ before = NW.world({}), game = game == "retail" and "retail" or nil })
+        local N = stub.npc.Window
+        local held = {}
+        for i = 1, 10 do held[i] = 100000 + i end
+        local done = currencyShelf(held)
+        T.truthy(N.frame.wallet:GetText():find("+", 1, true), "there at first")
+        done()
+        done = currencyShelf({ [2] = 12 })
+        done()
+        T.falsy(N.frame.wallet:GetText():find("+", 1, true), "gone")
+        local hits = N.frame.walletHits
+        T.truthy(hits[1].link and hits[1]:IsShown(), "the one held has its own tooltip")
+        T.falsy(hits[1].rest, "and no list")
+        for i = 2, #hits do T.falsy(hits[i]:IsShown(), "spot " .. i .. " is away") end
+    end)
+end

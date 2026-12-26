@@ -435,11 +435,15 @@ Buttons.PAINTERS = {
     { name = "cooldown", fn = function(btn, slot)
         local AB = C_ActionBar
         if type(AB) ~= "table" or not AB.GetActionCooldown then return end
+        local st = Buttons.State(btn)
+        st.clearSlot = nil
         if type(GetActionTexture(slot)) == "nil" then
             sweep(btn.lossOfControlCooldown, false)
             sweep(btn.cooldown, false)
             sweep(btn.chargeCooldown, false)
             if ns.Ping then ns.Ping.Note(btn, slot) end
+            -- Kept to skip the next cooldown while the slot stays empty.
+            st.clearSlot = slot
             return
         end
         local loc = Buttons.LossOfControl() and AB.GetActionLossOfControlCooldownInfo
@@ -629,6 +633,11 @@ local UNCHANGED = {
         if st.countSlot ~= slot then return false end
         local c = countOf(slot)
         return not DUI.IsSecret(c) and c == st.count
+    end,
+    -- Only an empty slot whose sweeps are cleared already. One with an action is
+    -- always painted: its times can be secret, so they can't be compared.
+    cooldown = function(btn, slot)
+        return Buttons.State(btn).clearSlot == slot and type(GetActionTexture(slot)) == "nil"
     end,
 }
 local function unchanged(btn, names)

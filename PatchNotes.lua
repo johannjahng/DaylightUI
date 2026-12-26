@@ -13,12 +13,28 @@ local _, DUI = ...
 
 DUI.PatchNotes = {
     { version = "Unreleased", new = {
+        { "Group finder", "Daylight UI's own group finder, on for everyone: queues, groups with filters beside the list, your own group, PvP, Mythic+, whispers and Who in one window. Shows Raider.IO scores if you have that addon. A button by the X brings back the game's", "retail" },
         { "Quest tracker", "Hand in a campaign quest and the next one in your tracker becomes your priority quest, so the marker leads you there. If you're already following something else, that stays", "retail" },
     }, changed = {
         { "Tooltips", "A player's class and spec are in their class color on Simple and Very simple tooltips too", "both" },
+        { "Bags", "Weapons and armor show their item level in your bags and bank. Turn it off with Show item level under Bags", "retail" },
     }, fixed = {
+        { "Action bars", "The extra action button and zone abilities look like your other action buttons and have a handle in unlock mode. The extra action button shows its whole keybind, and the empty space around it no longer blocks clicks or spells you drag to your bars", "retail" },
         { "Tooltips", "A guild named after a class, like Warrior, keeps its name on tooltips that show talent specs", "forever" },
         { "Unit frames", "Friendly players' and NPCs' levels are white. Only enemies' levels are colored by how hard they are", "both" },
+        { "Action bars", "The totem bar's background fits the totems you know right after you log in, instead of leaving room for all of them", "forever" },
+        { "Action bars", "The Request Stop and leave vehicle button stays where you put it after a loading screen or a reload", "both" },
+        { "Unit frames", "An incoming heal at full health starts along the slanted end of the health bar, instead of with a straight edge and a gap", "both" },
+        { "Quests", "Hiding the whole UI with Alt+Z or watching a movie no longer leads to a message that another addon is getting in the way of the quest tracker", "both" },
+        { "Damage numbers", "Damage numbers burst out to the sides again, the game's own way, instead of going straight up", "retail" },
+        { "Character", "Fixed a rare case where opening the character window could freeze the game for several seconds and the window never showed", "both" },
+        { "Skins", "The Transmogrify window, Trading Post, stable list, Plunderstorm store, garrison report, architect's table and Runeforge show what you picked again, and their rows light up under your mouse", "retail" },
+        { "Skins", "The button that shows a delve's rewards is visible again, and help buttons no longer cover a window's title", "retail" },
+        { "Skins", "The world map's help button sits beside the maximize button instead of over the zone buttons", "both" },
+        { "Bags", "The game's \"You've obtained a reagent bag! Open your bag.\" box no longer stays on screen for good. Open your bag and it moves to the item, with an X to close it", "both" },
+        { "Cooldown Manager", "In a fight, a spell with charges, like Holy Shock, no longer glows as usable once its charges are spent. Its fade, gray and ready sound follow its cooldown again too", "both" },
+        { "Character", "Older gear shows the item level its tooltip says, on your character and when you inspect someone", "retail" },
+        { "Unit frames", "Class resources with their own fade stay faded out of combat, instead of popping up whenever the player frame changes", "retail" },
         { "Performance", "Daylight UI does about half as much work in the background, in and out of fights", "both" },
     } },
     { version = "3.2", date = "2026-12-25", summary = "Retail gets an icon for every spec, its own social window, a detailed Mythic+ timer, a battle res tracker and more class reminders. Forever can show everyone's talent spec on portraits and tooltips. Both games get an Undo button in the options, profile backups, interrupt colors and a round of fixes.", new = {
